@@ -1,6 +1,6 @@
 # EcoAlerta BH — Requisitos
 
-Fonte: Especificação de Requisitos e Relato da Prática de AI4RE (docs/originais/).
+Fonte: Especificação de Requisitos e Relato da Prática de AI4RE.
 
 ## Escopo
 

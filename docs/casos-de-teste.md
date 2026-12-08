@@ -1,6 +1,6 @@
 # EcoAlerta BH — Casos de teste
 
-Fonte: Plano de Execução dos Testes (docs/originais/). Critérios do modelo em docs/plano-do-modelo.md.
+Fonte: Plano de Execução dos Testes. Critérios do modelo em docs/plano-do-modelo.md.
 
 Convenção: o teste automatizado de um caso leva o ID no nome, ex.: `test_cti_07_fronteira_dos_limiares` (pytest) ou `test('CTU-13 dados indisponíveis', ...)` (Playwright).
 

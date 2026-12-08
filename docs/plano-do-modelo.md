@@ -1,6 +1,6 @@
 # EcoAlerta BH — Plano do modelo de IA
 
-Fonte: Seção 2 do Plano de Execução dos Testes (docs/originais/).
+Fonte: Seção 2 do Plano de Execução dos Testes.
 
 **Regra de produção:** uma versão do modelo só vai para produção se superar o baseline por regras em PR-AUC e em recall da classe "Perigo" no teste temporal, sem disparidade de recall acima de 15 p.p. entre regionais sem justificativa (RNF06, RNF08). Quem aprova é o responsável pelo projeto (Lucas), nunca um processo automático.
 

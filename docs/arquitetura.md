@@ -1,6 +1,6 @@
 # EcoAlerta BH — Arquitetura
 
-Fonte: Especificação da Publicação do Software e Roadmap (docs/originais/), adaptada para um desenvolvedor só e para rodar **primeiro localmente**. A publicação na nuvem é a última fase e é opcional.
+Fonte: Especificação da Publicação do Software e Roadmap, adaptada para um desenvolvedor só e para rodar **primeiro localmente**. A publicação na nuvem é a última fase e é opcional.
 
 > **Demo atual:** roda sem banco, API ou Docker. `pipeline/demo.py` executa o ciclo a cada 30 min e serve o site e o GeoJSON; com `--temporal`, reproduz um dia passado e o GeoJSON leva `"demonstracao": true`, que obriga a faixa de aviso no site. O baseline por regras preenche `probabilidade_3h` com um índice de 0 a 1 não calibrado. O restante deste documento descreve o sistema completo.
 
