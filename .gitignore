@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.tools/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+mlruns/
+mlflow.db
+
+# Node
+node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+
+# Segredos
+.env
+.env.*
+!.env.example
+secrets/
+
+# Dados e artefatos grandes
+data/*
+!data/README.md
+model/artifacts/*
+!model/artifacts/README.md
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
