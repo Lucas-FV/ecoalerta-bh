@@ -9,11 +9,14 @@ dependencies = [
     "geopandas",
     "lightgbm",
     "mlflow",
+    "numpy>=2.5.5",
     "pandas",
+    "pillow>=13.0.0",
     "psycopg[binary]",
     "pyproj",
     "requests",
     "scikit-learn",
+    "scipy>=1.18.1",
     "shap",
     "shapely",
     "slowapi",
@@ -24,7 +27,6 @@ dependencies = [
 [dependency-groups]
 dev = [
     "jsonschema[format]",
-    "pillow>=13.0.0",
     "pytest",
     "pytest-cov",
     "ruff",

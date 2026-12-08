@@ -17,9 +17,7 @@ def exemplo() -> dict:
 
 
 def area_com_status(colecao: dict, status: str) -> dict:
-    return next(
-        f["properties"] for f in colecao["features"] if f["properties"]["status"] == status
-    )
+    return next(f["properties"] for f in colecao["features"] if f["properties"]["status"] == status)
 
 
 def test_exemplo_segue_o_esquema(exemplo):

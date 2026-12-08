@@ -11,3 +11,18 @@ limite_idade_min = 60
 tamanho_m = 500
 # SIRGAS 2000 / UTM 23S, em metros.
 epsg = 31983
+
+[open_meteo]
+url_previsao = "https://api.open-meteo.com/v1/forecast"
+url_rodada = "https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json"
+modelo = "ecmwf_ifs"
+# O modelo roda a cada 6 h e publica cerca de 6 h depois; acima disto está parado.
+limite_idade_rodada_h = 18
+
+# Regras do baseline. Valores de partida, sem calibração com ocorrências reais.
+# Chuva (mm) que sozinha leva o termo correspondente a 1.
+[baseline]
+ref_chuva_1h = 40.0
+ref_chuva_prevista_3h = 60.0
+ref_chuva_24h = 80.0
+ref_chuva_72h = 120.0
