@@ -22,6 +22,10 @@ RAIZ = Path(__file__).resolve().parents[1]
 BRUTOS = RAIZ / "data" / "raw"
 DEM = "https://copernicus-dem-30m.s3.amazonaws.com/{nome}/{nome}.tif"
 WGS84 = 4326
+FONTE = (
+    "Processado de: Portal de Dados Abertos da PBH (Bairro Popular 2024-09-02, Regional "
+    "2025-02-04, Curso D'Água 2026-11-03) e Copernicus DEM GLO-30"
+)
 # Os CSVs da PBH não declaram o sistema; conferido contra o contorno do OpenStreetMap.
 EPSG_PBH = 31983
 # Recorte do relevo: BH com folga para a vizinhança de 1 km.
@@ -119,7 +123,8 @@ def main() -> None:
     regionais = ler_pbh("20250204_regional.csv", epsg)
     regionais["nome"] = regionais["nome"].str.title()
     bairros = ler_pbh("20240902_bairro_popular.csv", epsg)
-    municipio = regionais.union_all()
+    # Simplificar o contorno em até 5 m reduz o arquivo publicado.
+    municipio = regionais.union_all().simplify(5)
 
     oeste, sul, leste, norte = municipio.bounds
     quadrados = [
@@ -143,11 +148,21 @@ def main() -> None:
     publicada = malha.to_crs(WGS84)
     # ~1 m de precisão; buffer(0) descarta linhas que o arredondamento cria na borda.
     publicada["geometry"] = publicada.geometry.set_precision(1e-5).buffer(0)
-    publicada.to_file(destino, driver="GeoJSON", COORDINATE_PRECISION=5)
+    colecao = {"type": "FeatureCollection", "fonte": FONTE}
+    colecao["features"] = [
+        {"type": "Feature", "properties": f["properties"], "geometry": f["geometry"]}
+        for f in publicada.iterfeatures(drop_id=True)
+    ]
+    texto = json.dumps(colecao, ensure_ascii=False, separators=(",", ":"), default=float)
+    # Uma área por linha, para o diff continuar legível.
+    texto = texto.replace('{"type":"Feature",', '\n{"type":"Feature",')
+    destino.write_text(texto + "\n", encoding="utf-8", newline="\n")
     indice = json.dumps(
         indice_bairros(malha, bairros, regionais), ensure_ascii=False, separators=(",", ":")
     )
-    (RAIZ / "web" / "public" / "bairros.json").write_text(indice + "\n", encoding="utf-8")
+    (RAIZ / "web" / "public" / "bairros.json").write_text(
+        indice + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"{len(malha)} areas, {len(bairros)} bairros, {municipio.area / 1e6:.1f} km2")
 
 

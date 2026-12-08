@@ -110,7 +110,7 @@ def montar(series: list[SerieChuva], agora: datetime, config: Config) -> dict:
 def publicar(colecao: dict, destino: Path = DESTINO) -> None:
     """Troca o arquivo de uma vez, para o site nunca ler um GeoJSON pela metade."""
     destino.parent.mkdir(parents=True, exist_ok=True)
-    temporario = destino.with_suffix(".tmp")
+    temporario = destino.with_suffix(f".{os.getpid()}.tmp")
     temporario.write_text(
         json.dumps(colecao, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
         encoding="utf-8",

@@ -23,6 +23,8 @@ h2:focus { outline: none; }
   border-bottom: 4px dashed #ffd54f;
 }
 
+.faixa a { color: #ffe082; white-space: nowrap; }
+
 header {
   display: flex;
   align-items: center;
@@ -53,6 +55,12 @@ footer a { display: inline-block; padding: 3px 0; font-weight: 600; }
 .busca small { color: var(--suave); }
 .busca p { margin: 6px 0; }
 
+.ver-temporal { display: inline-block; padding: 6px 0; font-weight: 600; }
+.como-usar { margin: 4px 0; font-size: 0.9rem; }
+.como-usar summary { padding: 6px 0; font-weight: 600; cursor: pointer; }
+.como-usar ol { margin: 0; padding-left: 20px; }
+.como-usar p { margin: 6px 0; }
+
 .legenda { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
 .legenda .selo { padding: 1px 8px; font-size: 0.8rem; }
 .selo { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; }
@@ -80,7 +88,8 @@ footer a { display: inline-block; padding: 3px 0; font-weight: 600; }
 
 @media (max-width: 799px) {
   /* Com um local escolhido, o resultado tem prioridade no espaço da tela. */
-  .lateral:has(.painel) .legenda, .lateral:has(.painel) .atualizacao { display: none; }
+  .lateral:has(.painel) .legenda, .lateral:has(.painel) .atualizacao,
+  .lateral:has(.painel) .ver-temporal, .lateral:has(.painel) .como-usar { display: none; }
 }
 @media (min-width: 800px) {
   .consulta { flex-direction: row; }

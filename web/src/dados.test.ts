@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import exemplo from '../../contracts/exemplo.geojson?raw'
-import { avisoDemonstracao, estaAtual, nivelDe, pior, type Previsoes } from './dados'
+import { avisoDemonstracao, conferirModo, estaAtual, nivelDe, pior, type Previsoes } from './dados'
 
 const previsoes = JSON.parse(exemplo) as Previsoes
 const gerado = Date.parse(previsoes.gerado_em)
@@ -34,4 +34,12 @@ test('modo demonstração vale mesmo antigo, mas sempre com a faixa da data', ()
   expect(avisoDemonstracao(demo)).toBe('Modo demonstração: chuva de 09/01/2022')
   expect(avisoDemonstracao(previsoes)).toBeNull()
   expect(estaAtual({ ...demo, demonstracao: undefined }, gerado)).toBe(false)
+})
+
+test('arquivo de um modo nunca é aceito no outro', () => {
+  const demo: Previsoes = { ...previsoes, demonstracao: true }
+  expect(conferirModo(previsoes, false)).toBe(previsoes)
+  expect(conferirModo(demo, true)).toBe(demo)
+  expect(() => conferirModo(demo, false)).toThrow()
+  expect(() => conferirModo(previsoes, true)).toThrow()
 })

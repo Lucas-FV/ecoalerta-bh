@@ -3,6 +3,7 @@
 As horas passadas também vêm do modelo meteorológico: são estimativas, não medições.
 """
 
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -10,6 +11,9 @@ import requests
 
 from ecoalerta.config import OpenMeteo
 from ecoalerta.features import DadosInvalidos
+
+# Pausas entre tentativas, para falhas passageiras e limite por minuto.
+ESPERAS_S = (5, 60)
 
 
 @dataclass(frozen=True)
@@ -20,9 +24,15 @@ class SerieChuva:
 
 
 def _json(url: str, parametros: dict | None = None):
-    resposta = requests.get(url, params=parametros, timeout=30)
-    resposta.raise_for_status()
-    return resposta.json()
+    for espera in (*ESPERAS_S, None):
+        try:
+            resposta = requests.get(url, params=parametros, timeout=30)
+            resposta.raise_for_status()
+            return resposta.json()
+        except requests.RequestException:
+            if espera is None:
+                raise
+            time.sleep(espera)
 
 
 def interpretar(resposta: list[dict]) -> list[SerieChuva]:

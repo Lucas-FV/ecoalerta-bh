@@ -15,7 +15,7 @@ from pipeline.open_meteo import interpretar
 DADOS = RAIZ / "ecoalerta" / "dados" / "temporal-2022-01-09.json"
 INSTANTE = datetime(2022, 1, 9, 18, tzinfo=BRASILIA)
 # Arquivo próprio: a demonstração nunca sobrescreve a previsão real.
-DESTINO = RAIZ / "data" / "publicado" / "demonstracao.geojson"
+DESTINO = RAIZ / "data" / "publicado" / "temporal.geojson"
 
 
 def gerar(config: Config) -> dict:
@@ -25,3 +25,7 @@ def gerar(config: Config) -> dict:
 
 def executar() -> None:
     publicar(gerar(carregar_config()), DESTINO)
+
+
+if __name__ == "__main__":
+    executar()

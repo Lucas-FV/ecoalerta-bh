@@ -4,33 +4,15 @@ version = "0.1.0"
 description = "Previsão de risco de alagamento em Belo Horizonte para as próximas 3 horas"
 requires-python = "==3.12.*"
 # Versões exatas (inclusive indiretas) em uv.lock.
-dependencies = [
-    "fastapi",
-    "geopandas",
-    "lightgbm",
-    "mlflow",
-    "numpy>=2.5.5",
-    "pandas",
-    "pillow>=13.0.0",
-    "psycopg[binary]",
-    "pyproj",
-    "requests",
-    "scikit-learn",
-    "scipy>=1.18.1",
-    "shap",
-    "shapely",
-    "slowapi",
-    "sqlalchemy",
-    "uvicorn",
-]
+dependencies = ["requests"]
 
 [dependency-groups]
-dev = [
-    "jsonschema[format]",
-    "pytest",
-    "pytest-cov",
-    "ruff",
-]
+dev = ["jsonschema[format]", "pytest", "ruff"]
+# Só para refazer a malha de áreas.
+malha = ["geopandas", "numpy", "pandas", "pillow", "pyproj", "scipy", "shapely"]
+
+[tool.uv]
+default-groups = ["dev", "malha"]
 
 [build-system]
 requires = ["hatchling"]

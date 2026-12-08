@@ -7,7 +7,7 @@ export function Busca({ aoEscolher }: { aoEscolher: (bairro: Bairro) => void }) 
   const [aberta, setAberta] = useState(false)
 
   useEffect(() => {
-    fetch('/bairros.json')
+    fetch(`${import.meta.env.BASE_URL}bairros.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(setBairros)
       .catch(() => setBairros(null))

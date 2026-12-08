@@ -1,0 +1,54 @@
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Compilar o site
+        working-directory: web
+        env:
+          BASE_PATH: /ecoalerta-bh/
+        run: npm ci && npm run build
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install uv==0.13.13 && uv sync --locked --no-default-groups
+      # Se o Open-Meteo falhar, o ciclo gera todas as áreas como "indisponivel" (RF19).
+      # Se este job falhar, o arquivo no ar envelhece e o site mostra "Dados indisponíveis".
+      - name: Rodar o ciclo
+        run: |
+          uv run --no-sync python -m pipeline.temporal
+          uv run --no-sync python -m pipeline.ciclo
+          cp data/publicado/*.geojson web/dist/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

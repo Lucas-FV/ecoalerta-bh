@@ -1,7 +1,7 @@
 """Servidor local do site.
 
-Padrão: previsão atual, refeita a cada 30 min, em http://127.0.0.1:8080.
-Com --temporal: reprodução de um temporal passado, em http://127.0.0.1:8081.
+Refaz a previsão a cada 30 min e abre http://127.0.0.1:8080. Com --temporal, usa a porta
+8081 e abre direto na reprodução do temporal.
 """
 
 import argparse
@@ -11,12 +11,12 @@ import threading
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 
 from pipeline import ciclo, temporal
 
 INTERVALO_S = 30 * 60
 SITE = ciclo.RAIZ / "web" / "dist"
+PREVISOES = {"/previsoes.geojson": ciclo.DESTINO, "/temporal.geojson": temporal.DESTINO}
 
 log = logging.getLogger("ecoalerta.demo")
 
@@ -32,14 +32,9 @@ class Site(SimpleHTTPRequestHandler):
         ".geojson": "application/geo+json",
     }
 
-    def __init__(self, *args, previsoes: Path, **kwargs) -> None:
-        self.previsoes = previsoes
-        super().__init__(*args, **kwargs)
-
     def translate_path(self, path: str) -> str:
-        if path.split("?")[0] == "/previsoes.geojson":
-            return str(self.previsoes)
-        return super().translate_path(path)
+        arquivo = PREVISOES.get(path.split("?")[0])
+        return str(arquivo) if arquivo else super().translate_path(path)
 
     def log_message(self, *_args) -> None:
         """Sem registro de acessos (RNF11)."""
@@ -66,26 +61,20 @@ def main() -> int:
     opcoes = argumentos.parse_args()
 
     porta = 8081 if opcoes.temporal else 8080
-    previsoes = temporal.DESTINO if opcoes.temporal else ciclo.DESTINO
     if not (SITE / "index.html").exists():
         log.error("Site não compilado. Use: scripts/tarefas.ps1 demo")
         return 1
     try:
-        servidor = Servidor(
-            ("127.0.0.1", porta), partial(Site, directory=str(SITE), previsoes=previsoes)
-        )
+        servidor = Servidor(("127.0.0.1", porta), partial(Site, directory=str(SITE)))
     except OSError:
         log.error("A porta %d já está em uso. Feche a outra demo e tente de novo.", porta)
         return 1
 
     parar = threading.Event()
-    if opcoes.temporal:
-        temporal.executar()
-        log.info("MODO DEMONSTRAÇÃO: chuva de %s", f"{temporal.INSTANTE:%d/%m/%Y}")
-    else:
-        rodar_ciclo()
-        threading.Thread(target=repetir, args=(parar,), daemon=True).start()
-    url = f"http://127.0.0.1:{porta}"
+    temporal.executar()
+    rodar_ciclo()
+    threading.Thread(target=repetir, args=(parar,), daemon=True).start()
+    url = f"http://127.0.0.1:{porta}/" + ("?modo=temporal" if opcoes.temporal else "")
     log.info("Site no ar em %s (Ctrl+C encerra)", url)
     if not opcoes.sem_navegador:
         webbrowser.open(url)

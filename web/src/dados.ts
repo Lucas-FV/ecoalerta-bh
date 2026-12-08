@@ -80,6 +80,12 @@ const formatoData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Pa
 export const horario = (iso: string | null) =>
   iso ? formatoHorario.format(new Date(iso)) : 'indisponível'
 
+/** Impede que a reprodução do temporal apareça como previsão de hoje, e vice-versa. */
+export function conferirModo(previsoes: Previsoes, temporal: boolean): Previsoes {
+  if ((previsoes.demonstracao === true) !== temporal) throw new Error('arquivo do outro modo')
+  return previsoes
+}
+
 /** Texto da faixa de aviso; null fora do modo demonstração. */
 export function avisoDemonstracao(previsoes: Previsoes | null): string | null {
   if (!previsoes?.demonstracao) return null

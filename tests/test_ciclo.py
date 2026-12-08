@@ -87,11 +87,16 @@ def test_cti_12_rodada_velha_fica_indisponivel(monkeypatch):
 
 
 def test_cti_13_fonte_fora_do_ar_fica_indisponivel(monkeypatch):
+    tentativas = []
+
     def falhar(*_args, **_kwargs):
+        tentativas.append(1)
         raise requests.ConnectionError
 
+    monkeypatch.setattr(open_meteo, "ESPERAS_S", (0, 0))
     monkeypatch.setattr(open_meteo.requests, "get", falhar)
     conferir_tudo_indisponivel()
+    assert len(tentativas) == 3
 
 
 @pytest.mark.parametrize("previsao", [[], {"error": True}, [{}], None])

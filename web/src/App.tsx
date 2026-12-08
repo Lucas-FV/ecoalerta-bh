@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Busca } from './Busca'
 import {
   avisoDemonstracao,
+  conferirModo,
   estaAtual,
   horario,
   type Area,
@@ -14,6 +15,8 @@ import { Painel, Selo } from './Painel'
 import { Sobre } from './Sobre'
 
 const NIVEIS: Nivel[] = ['Seguro', 'Atencao', 'Perigo', 'Indisponivel']
+const TEMPORAL = new URLSearchParams(location.search).get('modo') === 'temporal'
+const ARQUIVO = TEMPORAL ? 'temporal.geojson' : 'previsoes.geojson'
 const SEM_SELECAO = { titulo: '', areas: [] as string[] }
 
 export function App() {
@@ -26,9 +29,9 @@ export function App() {
 
   useEffect(() => {
     const carregar = () =>
-      fetch('/previsoes.geojson', { cache: 'no-cache' })
+      fetch(import.meta.env.BASE_URL + ARQUIVO, { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then(setPrevisoes)
+        .then((dados) => setPrevisoes(conferirModo(dados, TEMPORAL)))
         // Mantém o último arquivo: a idade dele decide se ainda vale.
         .catch(() => undefined)
         .finally(() => {
@@ -48,7 +51,7 @@ export function App() {
   }, [])
 
   const atual = estaAtual(previsoes, agora)
-  const aviso = avisoDemonstracao(previsoes)
+  const aviso = TEMPORAL ? (avisoDemonstracao(previsoes) ?? 'Modo demonstração') : null
   useEffect(() => {
     document.title = aviso ? `${aviso} | EcoAlerta BH` : 'EcoAlerta BH'
   }, [aviso])
@@ -73,7 +76,8 @@ export function App() {
     <>
       {aviso && (
         <p className="faixa" role="alert">
-          <strong>{aviso}.</strong> Não é a previsão de hoje.
+          <strong>{aviso}.</strong> Não é a previsão de hoje.{' '}
+          <a href={import.meta.env.BASE_URL}>Voltar à previsão de agora</a>
         </p>
       )}
       <header>
@@ -105,6 +109,11 @@ export function App() {
                 {horario(previsoes.chuva_observada_ate)}.
               </p>
             )}
+            {!TEMPORAL && (
+              <a className="ver-temporal" href="?modo=temporal">
+                Ver demonstração de temporal
+              </a>
+            )}
             <ul className="legenda" aria-label="Legenda">
               {NIVEIS.map((n) => (
                 <li key={n}>
@@ -112,6 +121,18 @@ export function App() {
                 </li>
               ))}
             </ul>
+            <details className="como-usar">
+              <summary>Como usar</summary>
+              <ol>
+                <li>Busque seu bairro ou toque numa área do mapa.</li>
+                <li>Veja o nível agora e nas próximas 3 horas, e o motivo.</li>
+                <li>
+                  Em "Perigo", evite a área e não atravesse ruas alagadas. Em emergência, ligue 199
+                  ou 193.
+                </li>
+              </ol>
+              <p>De longe, o mapa mostra o pior nível de cada regional. Aproxime para ver as áreas.</p>
+            </details>
             {previsoes && areas.length > 0 && (
               <Painel
                 titulo={selecao.titulo}

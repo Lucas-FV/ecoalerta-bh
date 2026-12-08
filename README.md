@@ -4,7 +4,17 @@ Demo que estima o risco de alagamento em cada área de Belo Horizonte para as pr
 
 ![Mapa de Belo Horizonte com o nível de risco de cada regional](docs/tela.png)
 
-## Como rodar
+**Site:** <https://lucas-fv.github.io/ecoalerta-bh/> · [demonstração de temporal](https://lucas-fv.github.io/ecoalerta-bh/?modo=temporal)
+
+## Como usar
+
+1. Busque seu bairro ou toque numa área do mapa.
+2. Veja o nível agora e nas próximas 3 horas, e o motivo.
+3. Em "Perigo", evite a área e não atravesse ruas alagadas. Em emergência, ligue 199 ou 193.
+
+De longe, o mapa mostra o pior nível de cada regional. Aproxime para ver as áreas de 500 m.
+
+## Como rodar no seu computador
 
 No Windows, com Python 3 (comando `py`), Node.js 22 e internet. A primeira execução instala as dependências dentro da pasta do projeto. `Ctrl+C` encerra.
 
@@ -14,13 +24,17 @@ No Windows, com Python 3 (comando `py`), Node.js 22 e internet. A primeira execu
 powershell -ExecutionPolicy Bypass -File scripts/tarefas.ps1 demo
 ```
 
-**Modo demonstração**, com o temporal de 09/01/2022, em <http://127.0.0.1:8081>:
+**Modo demonstração**, com o temporal de 09/01/2022, em <http://127.0.0.1:8081/?modo=temporal>:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/tarefas.ps1 temporal
 ```
 
 Os dois podem ficar abertos ao mesmo tempo.
+
+## Publicação
+
+O workflow [`publicar.yml`](.github/workflows/publicar.yml) roda o ciclo e publica no GitHub Pages a cada 30 minutos (minutos 7 e 37). O GitHub pode atrasar ou pular execuções agendadas. Se a previsão passar de 60 minutos, o site mostra "Dados indisponíveis" até a próxima execução. Para atualizar na hora: aba Actions, "Publicar", "Run workflow".
 
 ## Modo demonstração
 
