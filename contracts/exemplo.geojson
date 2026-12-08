@@ -1,0 +1,328 @@
+{
+  "type": "FeatureCollection",
+  "gerado_em": "2026-12-15T14:07:00-03:00",
+  "chuva_observada_ate": "2026-12-15T14:00:00-03:00",
+  "previsao_meteo_ate": "2026-12-15T17:00:00-03:00",
+  "versao_modelo": "exemplo-v0.0.0",
+  "limite_idade_min": 60,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.955,
+              -19.815
+            ],
+            [
+              -43.9502,
+              -19.815
+            ],
+            [
+              -43.9502,
+              -19.8105
+            ],
+            [
+              -43.955,
+              -19.8105
+            ],
+            [
+              -43.955,
+              -19.815
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0001",
+        "bairro": "Venda Nova",
+        "regional": "Venda Nova",
+        "status": "ok",
+        "nivel_atual": "Atencao",
+        "nivel_3h": "Perigo",
+        "probabilidade_3h": 0.71,
+        "fatores": [
+          {
+            "codigo": "solo_saturado",
+            "texto": "Solo saturado: 85 mm de chuva nas últimas 72h"
+          },
+          {
+            "codigo": "chuva_prevista",
+            "texto": "Chuva forte prevista: 40 mm nas próximas 3h"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.995,
+              -19.96
+            ],
+            [
+              -43.9902,
+              -19.96
+            ],
+            [
+              -43.9902,
+              -19.9555
+            ],
+            [
+              -43.995,
+              -19.9555
+            ],
+            [
+              -43.995,
+              -19.96
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0002",
+        "bairro": "Betânia",
+        "regional": "Oeste",
+        "status": "ok",
+        "nivel_atual": "Perigo",
+        "nivel_3h": "Perigo",
+        "probabilidade_3h": 0.83,
+        "fatores": [
+          {
+            "codigo": "chuva_prevista",
+            "texto": "Chuva forte prevista: 40 mm nas próximas 3h"
+          },
+          {
+            "codigo": "perto_de_corrego",
+            "texto": "Área a 80 m de um curso d'água"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.94,
+              -19.92
+            ],
+            [
+              -43.9352,
+              -19.92
+            ],
+            [
+              -43.9352,
+              -19.9155
+            ],
+            [
+              -43.94,
+              -19.9155
+            ],
+            [
+              -43.94,
+              -19.92
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0003",
+        "bairro": "Centro",
+        "regional": "Centro-Sul",
+        "status": "ok",
+        "nivel_atual": "Seguro",
+        "nivel_3h": "Atencao",
+        "probabilidade_3h": 0.42,
+        "fatores": [
+          {
+            "codigo": "chuva_recente",
+            "texto": "Chuva moderada: 12 mm na última hora"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -44.0,
+              -19.885
+            ],
+            [
+              -43.9952,
+              -19.885
+            ],
+            [
+              -43.9952,
+              -19.8805
+            ],
+            [
+              -44.0,
+              -19.8805
+            ],
+            [
+              -44.0,
+              -19.885
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0004",
+        "bairro": "Castelo",
+        "regional": "Pampulha",
+        "status": "ok",
+        "nivel_atual": "Atencao",
+        "nivel_3h": "Atencao",
+        "probabilidade_3h": 0.35,
+        "fatores": [
+          {
+            "codigo": "chuva_recente",
+            "texto": "Chuva moderada: 12 mm na última hora"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.915,
+              -19.95
+            ],
+            [
+              -43.9102,
+              -19.95
+            ],
+            [
+              -43.9102,
+              -19.9455
+            ],
+            [
+              -43.915,
+              -19.9455
+            ],
+            [
+              -43.915,
+              -19.95
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0005",
+        "bairro": "Mangabeiras",
+        "regional": "Centro-Sul",
+        "status": "ok",
+        "nivel_atual": "Seguro",
+        "nivel_3h": "Seguro",
+        "probabilidade_3h": 0.03,
+        "fatores": [
+          {
+            "codigo": "pouca_chuva",
+            "texto": "Pouca chuva: 2 mm nas últimas 24h"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.915,
+              -19.915
+            ],
+            [
+              -43.9102,
+              -19.915
+            ],
+            [
+              -43.9102,
+              -19.9105
+            ],
+            [
+              -43.915,
+              -19.9105
+            ],
+            [
+              -43.915,
+              -19.915
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0006",
+        "bairro": "Santa Tereza",
+        "regional": "Leste",
+        "status": "ok",
+        "nivel_atual": "Seguro",
+        "nivel_3h": "Seguro",
+        "probabilidade_3h": 0.08,
+        "fatores": [
+          {
+            "codigo": "pouca_chuva",
+            "texto": "Pouca chuva: 2 mm nas últimas 24h"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -44.03,
+              -19.995
+            ],
+            [
+              -44.0252,
+              -19.995
+            ],
+            [
+              -44.0252,
+              -19.9905
+            ],
+            [
+              -44.03,
+              -19.9905
+            ],
+            [
+              -44.03,
+              -19.995
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "area_id": "A-0007",
+        "bairro": "Tirol",
+        "regional": "Barreiro",
+        "status": "indisponivel",
+        "nivel_atual": null,
+        "nivel_3h": null,
+        "probabilidade_3h": null,
+        "fatores": []
+      }
+    }
+  ]
+}
