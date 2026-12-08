@@ -16,6 +16,7 @@ Na prática de AI4RE, um modelo de IA inventou uma fonte ("sensores de nível d'
 | Previsão de chuva | Open-Meteo | https://api.open-meteo.com/v1/forecast | CC BY 4.0; API gratuita só para uso não comercial, menos de 10.000 chamadas por dia | tempo real | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada |
 | Previsão de chuva (histórico para treino) | Open-Meteo Historical Forecast | https://historical-forecast-api.open-meteo.com/v1/forecast | CC BY 4.0; uso não comercial | desde 2021 ou 2022, conforme o modelo (documentação) | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada, com risco de vazamento (ver registro) |
 | Previsão de chuva (reserva) | INMET | https://apitempo.inmet.gov.br (sem resposta) | — | — | — | — | indisponível (conexão encerrada) |
+| Limites (município, regionais, bairros) e cursos d'água usados na demo | OpenStreetMap, via Overpass | https://overpass-api.de/api/interpreter (consultas em `scripts/*.overpassql`) | ODbL, com atribuição | retrato de 2026-12-08 | `tags.name`, `tags.admin_level` (8, 9, 10), `geometry` | 2026-12-08 | verificada |
 
 ## Registro de verificação
 
@@ -43,3 +44,15 @@ Para cada fonte verificada, acrescentar abaixo: data, quem verificou, comando us
 ### 2026-12-08: INMET
 
 - `apitempo.inmet.gov.br`, `apiprevmet3.inmet.gov.br` e `portal.inmet.gov.br`: conexão encerrada pelo servidor em duas tentativas. Nenhum arquivo baixado.
+
+### 2026-12-08: OpenStreetMap
+
+- Consultas `scripts/limites.overpassql` (3.887.407 bytes) e `scripts/cursos-dagua.overpassql` (1.039.320 bytes), enviadas por POST.
+- 1 município, 9 regionais e 463 limites de nível 10, dos quais 456 bairros entram no índice. Os cursos d'água incluem trechos canalizados. Coordenadas em WGS 84.
+- Conferência: a área do município montado é de 330,9 km².
+- Limitação: base colaborativa, não oficial. Alguns bairros podem faltar; nesse caso a área recebe o nome do bairro mais próximo.
+
+### 2026-12-08: Open-Meteo na demo
+
+- A demo usa `models=ecmwf_ifs` e lê `last_run_initialisation_time` em https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json para saber a idade real dos dados.
+- As horas passadas são estimativas do modelo, não medições. No GeoJSON elas aparecem em `chuva_observada_ate`; o site as chama de "chuva estimada".

@@ -16,6 +16,7 @@ Gerado por `scripts/spike/relatorio.py`. Só descreve arquivos baixados de verda
 | Previsão de chuva | Open-Meteo | verificada |
 | Previsão de chuva (histórico para treino) | Open-Meteo Historical Forecast | verificada, com risco de vazamento (ver registro) |
 | Previsão de chuva (reserva) | INMET | indisponível (conexão encerrada) |
+| Limites (município, regionais, bairros) e cursos d'água usados na demo | OpenStreetMap, via Overpass | verificada |
 
 ## Relevo
 

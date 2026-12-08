@@ -2,6 +2,8 @@
 
 Fonte: Especificação da Publicação do Software e Roadmap (docs/originais/), adaptada para um desenvolvedor só e para rodar **primeiro localmente**. A publicação na nuvem é a última fase e é opcional.
 
+> **Demo atual:** roda sem banco, API ou Docker. `pipeline/demo.py` executa o ciclo a cada 30 min e serve o site e o GeoJSON. O baseline por regras preenche `probabilidade_3h` com um índice de 0 a 1 não calibrado. O restante deste documento descreve o sistema completo.
+
 ## Princípio
 
 Nenhuma previsão é calculada na requisição do usuário. A cada ciclo de 30 min o pipeline gera um **arquivo GeoJSON** com o risco de todas as áreas; o site só lê esse arquivo. Assim o pico de acessos numa tempestade não depende de servidor de aplicação (RNF02).
