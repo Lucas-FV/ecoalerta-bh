@@ -11,6 +11,7 @@
     "previsao_meteo_ate": { "type": ["string", "null"], "format": "date-time" },
     "versao_modelo": { "type": "string", "minLength": 1 },
     "limite_idade_min": { "type": "integer", "minimum": 1 },
+    "demonstracao": { "description": "Presente só na reprodução de um dia passado; gerado_em é o instante reproduzido.", "const": true },
     "features": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/area" } }
   },
   "if": {
@@ -57,7 +58,7 @@
       "properties": {
         "area_id": { "type": "string", "pattern": "^A-[0-9]{4,}$" },
         "bairro": { "type": "string", "minLength": 1 },
-        "regional": { "enum": ["Barreiro", "Centro-Sul", "Leste", "Nordeste", "Noroeste", "Norte", "Oeste", "Pampulha", "Venda Nova"] },
+        "regional": { "enum": ["Barreiro", "Centro-Sul", "Hipercentro", "Leste", "Nordeste", "Noroeste", "Norte", "Oeste", "Pampulha", "Venda Nova"] },
         "status": { "enum": ["ok", "indisponivel"] },
         "nivel_atual": {},
         "nivel_3h": {},

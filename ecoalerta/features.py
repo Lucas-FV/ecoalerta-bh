@@ -41,7 +41,7 @@ def suscetibilidade(dist_agua_m: float, declividade_pct: float, altura_rel_m: fl
     def limitar(valor: float) -> float:
         return min(1.0, max(0.0, valor))
 
-    agua = limitar(1 - dist_agua_m / 600)
+    agua = limitar(1 - dist_agua_m / 300)
     plano = limitar(1 - declividade_pct / 20)
     vale = limitar(0.5 - altura_rel_m / 40)
     return 0.5 * agua + 0.2 * plano + 0.3 * vale

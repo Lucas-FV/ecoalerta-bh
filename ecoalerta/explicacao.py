@@ -46,7 +46,7 @@ def explicar(chuva: Chuva, dist_agua_m: float, terreno: float, ref: Baseline) ->
     elif chuva.ultimas_24h >= 0.5 * ref.ref_chuva_24h:
         texto = f"Solo encharcado: {_mm(chuva.ultimas_24h)} mm de chuva nas últimas 24h"
         fatores.append({"codigo": "solo_encharcado", "texto": texto})
-    if dist_agua_m <= 300 and terreno >= 0.5:
+    if dist_agua_m <= 150 and terreno >= 0.5:
         texto = "Terreno baixo ou plano, perto de um curso d'água"
         fatores.append({"codigo": "perto_de_curso_dagua", "texto": texto})
     return fatores[:3]
