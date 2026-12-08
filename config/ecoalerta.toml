@@ -1,0 +1,13 @@
+[niveis]
+# Provisórios até a calibração no conjunto de validação (RNF07).
+limiar_atencao = 0.30
+limiar_perigo = 0.60
+
+[dados]
+# Acima desta idade, o nível vira "Dados indisponíveis" (RF19).
+limite_idade_min = 60
+
+[malha]
+tamanho_m = 500
+# SIRGAS 2000 / UTM 23S, em metros.
+epsg = 31983
