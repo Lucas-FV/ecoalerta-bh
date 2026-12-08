@@ -6,16 +6,40 @@ Na prática de AI4RE, um modelo de IA inventou uma fonte ("sensores de nível d'
 
 | Dataset | Fonte candidata | URL exata do recurso | Licença | Período coberto | Campos usados | Extraído em | Status |
 |---|---|---|---|---|---|---|---|
-| Chuva observada (estações) | Portal de Dados Abertos da PBH | — | — | — | — | — | a verificar |
-| Ocorrências de alagamento (rótulos) | Portal de Dados Abertos da PBH / Defesa Civil de BH | — | — | — | — | — | a verificar |
-| Limites de bairros | Portal de Dados Abertos da PBH | — | — | — | — | — | a verificar |
-| Limites de regionais | Portal de Dados Abertos da PBH | — | — | — | — | — | a verificar |
-| Logradouros (índice de busca) | Portal de Dados Abertos da PBH | — | — | — | — | — | a verificar |
-| Hidrografia | Portal de Dados Abertos da PBH ou outra base oficial | — | — | — | — | — | a verificar |
-| Relevo (modelo digital de elevação) | A definir no spike | — | — | — | — | — | a verificar |
-| Previsão de chuva | Open-Meteo | — | CC BY 4.0, uso não comercial | — | — | — | a verificar |
-| Previsão de chuva (reserva) | INMET | — | — | — | — | — | a verificar |
+| Chuva observada (estações) | Portal de Dados Abertos da PBH | https://dados.pbh.gov.br/dataset/estacao-hidrometeorologica (não aberta) | — | — | — | — | indisponível (403) |
+| Ocorrências de alagamento (rótulos) | Portal de Dados Abertos da PBH / Defesa Civil de BH | nenhum conjunto localizado | — | — | — | — | indisponível (403; não localizada) |
+| Limites de bairros | Portal de Dados Abertos da PBH | — | — | — | — | — | indisponível (403) |
+| Limites de regionais | Portal de Dados Abertos da PBH | — | — | — | — | — | indisponível (403) |
+| Logradouros (índice de busca) | Portal de Dados Abertos da PBH | arquivo `20260202_trecho_logradouro.csv` (não aberto) | — | — | — | — | indisponível (403) |
+| Hidrografia | Portal de Dados Abertos da PBH | https://dados.pbh.gov.br/dataset/curso-dagua2 (não aberta) | — | — | — | — | indisponível (403) |
+| Relevo (modelo digital de elevação) | Copernicus DEM GLO-30 | https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S20_00_W044_00_DEM/Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif (e W045) | Gratuito para o público, sob a licença COP-DEM do Copernicus | estático | altitude em metros (1 banda, WGS 84) | 2026-12-08 | verificada |
+| Previsão de chuva | Open-Meteo | https://api.open-meteo.com/v1/forecast | CC BY 4.0; API gratuita só para uso não comercial, menos de 10.000 chamadas por dia | tempo real | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada |
+| Previsão de chuva (histórico para treino) | Open-Meteo Historical Forecast | https://historical-forecast-api.open-meteo.com/v1/forecast | CC BY 4.0; uso não comercial | desde 2021 ou 2022, conforme o modelo (documentação) | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada, com risco de vazamento (ver registro) |
+| Previsão de chuva (reserva) | INMET | https://apitempo.inmet.gov.br (sem resposta) | — | — | — | — | indisponível (conexão encerrada) |
 
 ## Registro de verificação
 
 Para cada fonte verificada, acrescentar abaixo: data, quem verificou, comando usado para baixar, tamanho do arquivo, primeiras linhas/colunas reais e qualquer limitação encontrada (ex.: ocorrências sem horário, estações desativadas em certos anos).
+
+### 2026-12-08: PBH
+
+- `curl https://dados.pbh.gov.br/`, `ckan.pbh.gov.br` e `bhmap.pbh.gov.br`: HTTP 403, página "Acesso Bloqueado" do serviço GoCache. A API do catálogo e o `robots.txt` respondem igual. Nenhum arquivo foi baixado.
+- As páginas citadas na tabela vieram de um buscador. Servem só de pista: nenhum campo foi conferido.
+- Pelo resumo do buscador, "Estação Hidrometeorológica" localiza estações que medem chuva e nível dos córregos, e parece ser um cadastro, não uma série de medições. A confirmar no arquivo.
+
+### 2026-12-08: Copernicus DEM GLO-30
+
+- `curl -o <arquivo> https://copernicus-dem-30m.s3.amazonaws.com/<nome>/<nome>.tif`, quadrículas S20 W044 (43.926.928 bytes) e S20 W045 (42.095.917 bytes).
+- 3600 × 3600 pixels de 1 segundo de arco (cerca de 30 m), EPSG:4326.
+- Limitação: é um modelo de superfície, então inclui prédios e árvores. Isso distorce a declividade em área urbana densa.
+
+### 2026-12-08: Open-Meteo
+
+- Previsão: `curl "https://api.open-meteo.com/v1/forecast?latitude=-19.82,-19.96&longitude=-43.95,-43.99&hourly=precipitation&forecast_hours=6&timezone=America%2FSao_Paulo"` (882 bytes). Aceita vários pontos numa chamada; horários locais, sem fuso no texto.
+- Limitação: o ponto devolvido pode ficar a alguns quilômetros do pedido, então áreas vizinhas recebem a mesma chuva.
+- Histórico: a API respondeu para 2018, 2021, 2022 e 2024 (um dia de cada). A documentação só indica cobertura a partir de 2021 ou 2022.
+- **Risco de vazamento:** o histórico emenda as primeiras horas de cada rodada do modelo. Para um instante t, a chuva de t+1 a t+3 pode vir de uma rodada posterior a t. Não usar no treino sem obter as rodadas individuais.
+
+### 2026-12-08: INMET
+
+- `apitempo.inmet.gov.br`, `apiprevmet3.inmet.gov.br` e `portal.inmet.gov.br`: conexão encerrada pelo servidor em duas tentativas. Nenhum arquivo baixado.

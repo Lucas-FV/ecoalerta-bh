@@ -22,7 +22,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["jsonschema[format]", "pytest", "pytest-cov", "ruff"]
+dev = [
+    "jsonschema[format]",
+    "pillow>=13.0.0",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
 
 [build-system]
 requires = ["hatchling"]
