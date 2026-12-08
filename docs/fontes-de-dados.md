@@ -12,7 +12,7 @@ Na prática de AI4RE, um modelo de IA inventou uma fonte ("sensores de nível d'
 | Limites de regionais | Portal de Dados Abertos da PBH | — | — | — | — | — | indisponível (403) |
 | Logradouros (índice de busca) | Portal de Dados Abertos da PBH | arquivo `20260202_trecho_logradouro.csv` (não aberto) | — | — | — | — | indisponível (403) |
 | Hidrografia | Portal de Dados Abertos da PBH | https://dados.pbh.gov.br/dataset/curso-dagua2 (não aberta) | — | — | — | — | indisponível (403) |
-| Relevo (modelo digital de elevação) | Copernicus DEM GLO-30 | https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S20_00_W044_00_DEM/Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif (e W045) | Gratuito para o público, sob a licença COP-DEM do Copernicus | estático | altitude em metros (1 banda, WGS 84) | 2026-12-08 | verificada |
+| Relevo (modelo digital de elevação) | Copernicus DEM GLO-30 | https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S20_00_W044_00_DEM/Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif (e S20 W045, S21 W044, S21 W045) | Gratuito para o público, sob a licença COP-DEM do Copernicus | estático | altitude em metros (1 banda, WGS 84) | 2026-12-08 | verificada |
 | Previsão de chuva | Open-Meteo | https://api.open-meteo.com/v1/forecast | CC BY 4.0; API gratuita só para uso não comercial, menos de 10.000 chamadas por dia | tempo real | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada |
 | Previsão de chuva (histórico para treino) | Open-Meteo Historical Forecast | https://historical-forecast-api.open-meteo.com/v1/forecast | CC BY 4.0; uso não comercial | desde 2021 ou 2022, conforme o modelo (documentação) | `hourly.time`, `hourly.precipitation` (mm) | 2026-12-08 | verificada, com risco de vazamento (ver registro) |
 | Previsão de chuva (reserva) | INMET | https://apitempo.inmet.gov.br (sem resposta) | — | — | — | — | indisponível (conexão encerrada) |
@@ -29,7 +29,7 @@ Para cada fonte verificada, acrescentar abaixo: data, quem verificou, comando us
 
 ### 2026-12-08: Copernicus DEM GLO-30
 
-- `curl -o <arquivo> https://copernicus-dem-30m.s3.amazonaws.com/<nome>/<nome>.tif`, quadrículas S20 W044 (43.926.928 bytes) e S20 W045 (42.095.917 bytes).
+- `curl -o <arquivo> https://copernicus-dem-30m.s3.amazonaws.com/<nome>/<nome>.tif`, quadrículas S20 e S21, W044 e W045 (o extremo sul de BH passa da latitude -20). As duas S20 têm 43.926.928 e 42.095.917 bytes.
 - 3600 × 3600 pixels de 1 segundo de arco (cerca de 30 m), EPSG:4326.
 - Limitação: é um modelo de superfície, então inclui prédios e árvores. Isso distorce a declividade em área urbana densa.
 

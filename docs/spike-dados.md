@@ -21,6 +21,8 @@ Gerado por `scripts/spike/relatorio.py`. Só descreve arquivos baixados de verda
 
 - `Copernicus_DSM_COG_10_S20_00_W044_00_DEM.tif`: longitude -44 a -43, latitude -20 a -19, altitude de 410 a 1737 m
 - `Copernicus_DSM_COG_10_S20_00_W045_00_DEM.tif`: longitude -45 a -44, latitude -20 a -19, altitude de 576 a 1273 m
+- `Copernicus_DSM_COG_10_S21_00_W044_00_DEM.tif`: longitude -44 a -43, latitude -21 a -20, altitude de 364 a 2082 m
+- `Copernicus_DSM_COG_10_S21_00_W045_00_DEM.tif`: longitude -45 a -44, latitude -21 a -20, altitude de 655 a 1507 m
 
 ## Previsão de chuva
 
