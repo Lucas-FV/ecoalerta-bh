@@ -55,7 +55,7 @@ Nunca aleatória.
 ## 5. Validação antes de produção
 
 1. **Comparação com o baseline (RF14):** relatório lado a lado com PR-AUC, recall de "Perigo" e matriz de confusão.
-2. **Relatório por regional (RF17, RNF08):** recall, precisão e taxa de falsos negativos para cada uma das 9 regionais de BH.
+2. **Relatório por regional (RF17, RNF08):** recall, precisão e taxa de falsos negativos para cada uma das 10 regionais de BH (as 9 tradicionais e o Hipercentro, conforme o arquivo da PBH).
 3. **Robustez:** estação faltante, chuva extrema acima do histórico, dados atrasados — o modelo não pode colapsar para "Seguro".
 4. **Testes metamórficos:** mais chuva acumulada na mesma área nunca reduz o nível; áreas mais altas e mais distantes de cursos d'água, com a mesma chuva, não podem ter risco maior sem explicação.
 5. **Retrospectiva de eventos:** tempestades relevantes do ano de teste, incluindo Av. Vilarinho e Av. Teresa Cristina; as áreas atingidas precisam estar em "Perigo" antes da ocorrência.

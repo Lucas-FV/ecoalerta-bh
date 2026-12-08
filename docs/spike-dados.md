@@ -8,15 +8,15 @@ Gerado por `scripts/spike/relatorio.py`. Só descreve arquivos baixados de verda
 |---|---|---|
 | Chuva observada (estações) | Portal de Dados Abertos da PBH | indisponível (403) |
 | Ocorrências de alagamento (rótulos) | Portal de Dados Abertos da PBH / Defesa Civil de BH | indisponível (403; não localizada) |
-| Limites de bairros | Portal de Dados Abertos da PBH | indisponível (403) |
-| Limites de regionais | Portal de Dados Abertos da PBH | indisponível (403) |
+| Limites de bairros | Portal de Dados Abertos da PBH (Bairro Popular) | verificada |
+| Limites de regionais | Portal de Dados Abertos da PBH (Região Administrativa) | verificada |
 | Logradouros (índice de busca) | Portal de Dados Abertos da PBH | indisponível (403) |
-| Hidrografia | Portal de Dados Abertos da PBH | indisponível (403) |
+| Hidrografia | Portal de Dados Abertos da PBH (Curso D'Água) | verificada |
 | Relevo (modelo digital de elevação) | Copernicus DEM GLO-30 | verificada |
 | Previsão de chuva | Open-Meteo | verificada |
-| Previsão de chuva (histórico para treino) | Open-Meteo Historical Forecast | verificada, com risco de vazamento (ver registro) |
+| Previsão de chuva (histórico; usado no modo temporal) | Open-Meteo Historical Forecast | verificada, com risco de vazamento (ver registro) |
 | Previsão de chuva (reserva) | INMET | indisponível (conexão encerrada) |
-| Limites (município, regionais, bairros) e cursos d'água usados na demo | OpenStreetMap, via Overpass | verificada |
+| Limites (município, regionais, bairros) e cursos d'água (substituídos pelos da PBH) | OpenStreetMap, via Overpass | verificada; hoje só no mapa de fundo |
 
 ## Relevo
 
