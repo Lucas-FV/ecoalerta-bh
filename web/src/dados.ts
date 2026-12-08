@@ -21,6 +21,8 @@ export interface Previsoes extends FeatureCollection<Polygon | MultiPolygon, Pro
   previsao_meteo_ate: string | null
   versao_modelo: string
   limite_idade_min: number
+  /** Reprodução de um dia passado: a faixa de aviso é obrigatória. */
+  demonstracao?: true
 }
 
 export interface Bairro {
@@ -40,6 +42,8 @@ export const APARENCIA: Record<Nivel, { rotulo: string; icone: string; cor: stri
 /** Segunda barreira do RF19: o site confere a idade do arquivo por conta própria. */
 export function estaAtual(previsoes: Previsoes | null, agora: number): boolean {
   if (!previsoes) return false
+  // Na demonstração, gerado_em é o instante reproduzido, e a faixa no topo avisa disso.
+  if (previsoes.demonstracao === true) return true
   const idadeMin = (agora - Date.parse(previsoes.gerado_em)) / 60_000
   // Tolera 5 min de diferença de relógio. Data inválida vira NaN e reprova.
   return idadeMin >= -5 && idadeMin <= previsoes.limite_idade_min
@@ -61,6 +65,25 @@ const GRAVIDADE: Record<Nivel, number> = { Seguro: 0, Indisponivel: 1, Atencao: 
 export function pior(niveis: Nivel[]): Nivel {
   if (niveis.length === 0) return 'Indisponivel'
   return niveis.reduce((a, b) => (GRAVIDADE[b] > GRAVIDADE[a] ? b : a))
+}
+
+const formatoHorario = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'America/Sao_Paulo',
+})
+const formatoData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' })
+
+export const horario = (iso: string | null) =>
+  iso ? formatoHorario.format(new Date(iso)) : 'indisponível'
+
+/** Texto da faixa de aviso; null fora do modo demonstração. */
+export function avisoDemonstracao(previsoes: Previsoes | null): string | null {
+  if (!previsoes?.demonstracao) return null
+  return `Modo demonstração: chuva de ${formatoData.format(new Date(previsoes.gerado_em))}`
 }
 
 export function normalizar(texto: string): string {

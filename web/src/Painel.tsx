@@ -1,15 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { APARENCIA, nivelDe, pior, type Area, type Nivel, type Previsoes } from './dados'
-
-const formato = new Intl.DateTimeFormat('pt-BR', {
-  day: '2-digit',
-  month: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: 'America/Sao_Paulo',
-})
-
-export const horario = (iso: string | null) => (iso ? formato.format(new Date(iso)) : 'indisponível')
+import { APARENCIA, horario, nivelDe, pior, type Area, type Nivel, type Previsoes } from './dados'
 
 export function Selo({ nivel }: { nivel: Nivel }) {
   const { icone, rotulo } = APARENCIA[nivel]
@@ -54,13 +44,13 @@ export function Painel({ titulo, areas, previsoes, atual, aoFechar }: Props) {
       </p>
       <dl className="niveis">
         <div>
-          <dt>Agora</dt>
+          <dt>{previsoes.demonstracao ? 'Naquele momento' : 'Agora'}</dt>
           <dd>
             <Selo nivel={agora} />
           </dd>
         </div>
         <div>
-          <dt>Próximas 3 horas</dt>
+          <dt>{previsoes.demonstracao ? '3 horas seguintes' : 'Próximas 3 horas'}</dt>
           <dd>
             <Selo nivel={em3h} />
           </dd>
@@ -82,7 +72,8 @@ export function Painel({ titulo, areas, previsoes, atual, aoFechar }: Props) {
         </>
       )}
       <p className="detalhe">
-        Chuva estimada até {horario(previsoes.chuva_observada_ate)}. Previsão gerada em{' '}
+        Chuva estimada até {horario(previsoes.chuva_observada_ate)}.{' '}
+        {previsoes.demonstracao ? 'Momento reproduzido:' : 'Previsão gerada em'}{' '}
         {horario(previsoes.gerado_em)}.
       </p>
     </section>

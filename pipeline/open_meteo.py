@@ -25,6 +25,20 @@ def _json(url: str, parametros: dict | None = None):
     return resposta.json()
 
 
+def interpretar(resposta: list[dict]) -> list[SerieChuva]:
+    return [
+        SerieChuva(
+            p["latitude"],
+            p["longitude"],
+            {
+                datetime.fromtimestamp(t, UTC): mm
+                for t, mm in zip(p["hourly"]["time"], p["hourly"]["precipitation"], strict=True)
+            },
+        )
+        for p in resposta
+    ]
+
+
 def coletar(
     pontos: list[tuple[float, float]], agora: datetime, config: OpenMeteo
 ) -> list[SerieChuva]:
@@ -50,17 +64,7 @@ def coletar(
                 "timezone": "GMT",
             },
         )
-        series = [
-            SerieChuva(
-                p["latitude"],
-                p["longitude"],
-                {
-                    datetime.fromtimestamp(t, UTC): mm
-                    for t, mm in zip(p["hourly"]["time"], p["hourly"]["precipitation"], strict=True)
-                },
-            )
-            for p in resposta
-        ]
+        series = interpretar(resposta)
     except (requests.RequestException, KeyError, TypeError, ValueError) as erro:
         raise DadosInvalidos(f"falha no Open-Meteo ({type(erro).__name__})") from erro
     if len(series) != len(pontos):

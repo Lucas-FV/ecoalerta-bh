@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import exemplo from '../../contracts/exemplo.geojson?raw'
-import { estaAtual, nivelDe, pior, type Previsoes } from './dados'
+import { avisoDemonstracao, estaAtual, nivelDe, pior, type Previsoes } from './dados'
 
 const previsoes = JSON.parse(exemplo) as Previsoes
 const gerado = Date.parse(previsoes.gerado_em)
@@ -26,4 +26,12 @@ test('grupo com área indisponível nunca aparece como seguro', () => {
   expect(pior(['Seguro', 'Indisponivel'])).toBe('Indisponivel')
   expect(pior(['Indisponivel', 'Perigo', 'Seguro'])).toBe('Perigo')
   expect(pior([])).toBe('Indisponivel')
+})
+
+test('modo demonstração vale mesmo antigo, mas sempre com a faixa da data', () => {
+  const demo: Previsoes = { ...previsoes, gerado_em: '2022-01-09T18:00:00-03:00', demonstracao: true }
+  expect(estaAtual(demo, gerado)).toBe(true)
+  expect(avisoDemonstracao(demo)).toBe('Modo demonstração: chuva de 09/01/2022')
+  expect(avisoDemonstracao(previsoes)).toBeNull()
+  expect(estaAtual({ ...demo, demonstracao: undefined }, gerado)).toBe(false)
 })

@@ -1,15 +1,20 @@
-"""Demo local: roda o ciclo a cada 30 min e serve o site em http://127.0.0.1:8080."""
+"""Servidor local do site.
 
+Padrão: previsão atual, refeita a cada 30 min, em http://127.0.0.1:8080.
+Com --temporal: reprodução de um temporal passado, em http://127.0.0.1:8081.
+"""
+
+import argparse
 import logging
 import sys
 import threading
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-from pipeline import ciclo
+from pipeline import ciclo, temporal
 
-ENDERECO = ("127.0.0.1", 8080)
 INTERVALO_S = 30 * 60
 SITE = ciclo.RAIZ / "web" / "dist"
 
@@ -27,9 +32,13 @@ class Site(SimpleHTTPRequestHandler):
         ".geojson": "application/geo+json",
     }
 
+    def __init__(self, *args, previsoes: Path, **kwargs) -> None:
+        self.previsoes = previsoes
+        super().__init__(*args, **kwargs)
+
     def translate_path(self, path: str) -> str:
         if path.split("?")[0] == "/previsoes.geojson":
-            return str(ciclo.DESTINO)
+            return str(self.previsoes)
         return super().translate_path(path)
 
     def log_message(self, *_args) -> None:
@@ -51,21 +60,34 @@ def repetir(parar: threading.Event) -> None:
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    argumentos = argparse.ArgumentParser(description=__doc__)
+    argumentos.add_argument("--temporal", action="store_true")
+    argumentos.add_argument("--sem-navegador", action="store_true")
+    opcoes = argumentos.parse_args()
+
+    porta = 8081 if opcoes.temporal else 8080
+    previsoes = temporal.DESTINO if opcoes.temporal else ciclo.DESTINO
     if not (SITE / "index.html").exists():
         log.error("Site não compilado. Use: scripts/tarefas.ps1 demo")
         return 1
     try:
-        servidor = Servidor(ENDERECO, partial(Site, directory=str(SITE)))
+        servidor = Servidor(
+            ("127.0.0.1", porta), partial(Site, directory=str(SITE), previsoes=previsoes)
+        )
     except OSError:
-        log.error("A porta %d já está em uso. Feche a outra demo e tente de novo.", ENDERECO[1])
+        log.error("A porta %d já está em uso. Feche a outra demo e tente de novo.", porta)
         return 1
 
-    rodar_ciclo()
     parar = threading.Event()
-    threading.Thread(target=repetir, args=(parar,), daemon=True).start()
-    url = f"http://{ENDERECO[0]}:{ENDERECO[1]}"
-    log.info("Demo no ar em %s (Ctrl+C encerra)", url)
-    if "--sem-navegador" not in sys.argv:
+    if opcoes.temporal:
+        temporal.executar()
+        log.info("MODO DEMONSTRAÇÃO: chuva de %s", f"{temporal.INSTANTE:%d/%m/%Y}")
+    else:
+        rodar_ciclo()
+        threading.Thread(target=repetir, args=(parar,), daemon=True).start()
+    url = f"http://127.0.0.1:{porta}"
+    log.info("Site no ar em %s (Ctrl+C encerra)", url)
+    if not opcoes.sem_navegador:
         webbrowser.open(url)
     try:
         servidor.serve_forever()

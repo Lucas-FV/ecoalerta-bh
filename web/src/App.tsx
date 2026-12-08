@@ -1,8 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Busca } from './Busca'
-import { estaAtual, type Area, type Bairro, type Nivel, type Previsoes } from './dados'
+import {
+  avisoDemonstracao,
+  estaAtual,
+  horario,
+  type Area,
+  type Bairro,
+  type Nivel,
+  type Previsoes,
+} from './dados'
 import { Mapa } from './Mapa'
-import { horario, Painel, Selo } from './Painel'
+import { Painel, Selo } from './Painel'
 import { Sobre } from './Sobre'
 
 const NIVEIS: Nivel[] = ['Seguro', 'Atencao', 'Perigo', 'Indisponivel']
@@ -40,6 +48,10 @@ export function App() {
   }, [])
 
   const atual = estaAtual(previsoes, agora)
+  const aviso = avisoDemonstracao(previsoes)
+  useEffect(() => {
+    document.title = aviso ? `${aviso} | EcoAlerta BH` : 'EcoAlerta BH'
+  }, [aviso])
   const comDados = atual && previsoes!.features.some((f) => f.properties.status === 'ok')
   const areas = useMemo(
     () => previsoes?.features.filter((f) => selecao.areas.includes(f.properties.area_id)) ?? [],
@@ -59,6 +71,11 @@ export function App() {
 
   return (
     <>
+      {aviso && (
+        <p className="faixa" role="alert">
+          <strong>{aviso}.</strong> Não é a previsão de hoje.
+        </p>
+      )}
       <header>
         <h1>
           <a href="#/">EcoAlerta BH</a>
@@ -81,7 +98,9 @@ export function App() {
             </div>
             {previsoes && (
               <p className="detalhe atualizacao">
-                Risco de alagamento nas próximas 3 horas. Atualizado em{' '}
+                {previsoes.demonstracao
+                  ? 'Reprodução do risco para as 3 horas seguintes a'
+                  : 'Risco de alagamento nas próximas 3 horas. Atualizado em'}{' '}
                 {horario(previsoes.gerado_em)}; chuva estimada até{' '}
                 {horario(previsoes.chuva_observada_ate)}.
               </p>

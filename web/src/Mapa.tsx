@@ -47,7 +47,7 @@ export function Mapa({ previsoes, atual, selecao, centro, aoSelecionar }: Props)
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Chuva: <a href="https://open-meteo.com/">Open-Meteo</a>',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Chuva: <a href="https://open-meteo.com/">Open-Meteo</a> | Limites: PBH',
     }).addTo(m)
     const observador = new ResizeObserver(() => m.invalidateSize())
     observador.observe(elemento.current!)

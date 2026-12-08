@@ -7,7 +7,7 @@ import requests
 from jsonschema import Draft202012Validator, FormatChecker
 
 from ecoalerta.config import carregar_config
-from pipeline import ciclo, open_meteo
+from pipeline import ciclo, open_meteo, temporal
 
 AGORA = datetime(2026, 12, 8, 21, 20, tzinfo=UTC)
 HORA = AGORA.replace(minute=0)
@@ -112,3 +112,13 @@ def test_pontos_faltando_fica_indisponivel(monkeypatch):
     ponto = simular(monkeypatch)
     simular(monkeypatch, previsao=[ponto])
     conferir_tudo_indisponivel()
+
+
+def test_modo_demonstracao_segue_o_contrato_e_e_identificado(monkeypatch):
+    colecao = temporal.gerar(CONFIG)
+    assert [e.message for e in VALIDADOR.iter_errors(colecao)] == []
+    assert colecao["demonstracao"] is True
+    assert colecao["gerado_em"] == "2022-01-09T18:00:00-03:00"
+    assert temporal.DESTINO != ciclo.DESTINO
+    simular(monkeypatch)
+    assert "demonstracao" not in ciclo.gerar(AGORA, CONFIG)

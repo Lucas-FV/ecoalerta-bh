@@ -57,13 +57,17 @@ def _prever_area(area: dict, series: list[SerieChuva], hora: datetime, config: C
 
 
 def gerar(agora: datetime, config: Config) -> dict:
-    hora = agora.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
     try:
         series = coletar(PONTOS, agora, config.open_meteo)
     except DadosInvalidos as erro:
         log.error("Dados indisponíveis: %s", erro)
         series = []
+    return montar(series, agora, config)
 
+
+def montar(series: list[SerieChuva], agora: datetime, config: Config) -> dict:
+    """Aplica as regras a todas as áreas. Sem séries, tudo fica "indisponivel"."""
+    hora = agora.astimezone(UTC).replace(minute=0, second=0, microsecond=0)
     features = []
     for area in ler_malha():
         # Ponto de partida seguro: só deixa de ser "indisponivel" com dados válidos (RF19).
